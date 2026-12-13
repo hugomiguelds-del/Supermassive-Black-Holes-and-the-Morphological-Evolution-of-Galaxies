@@ -1,0 +1,36 @@
+{
+  "project": "ABEG causal test plan v2",
+  "base_snapshot": "snapshot_temp_000",
+  "baseline_physics": "AGORA Paper II GIZMO Sim-noSF",
+  "black_hole": {"mass_Msun": 4300000.0, "spin_a_star": 0.8, "spin_fixed_in_S1": true},
+  "resolution_gate": {
+    "plummer_equivalent_softening_pc": 80,
+    "gizmo_spline_scale_pc": 224,
+    "r_influence_pc_for_sigma_100_150_200_km_s": {
+      "100": 1.8493912999999997,
+      "150": 0.8219516888888889,
+      "200": 0.46234782499999993
+    },
+    "direct_bh_gravity_claim_allowed_at_this_resolution": false
+  },
+  "stage_A": [
+    {"id": "A0", "bh": false, "agn": false, "purpose": "baseline"},
+    {"id": "A1", "bh": true, "agn": false, "purpose": "softened BH gravity diagnostic only"},
+    {"id": "A2", "bh": true, "agn": "isotropic_control", "purpose": "same-energy geometry control"}
+  ],
+  "stage_B": {
+    "tier": "medium", "energy_erg": 4.135e+56, "duration_Myr": 10,
+    "angles_deg": [0, 30, 60, 90],
+    "angle_definition": "from galactic angular momentum axis; 0 perpendicular to disk, 90 in disk plane",
+    "fixed_spin": true, "same_energy_profile_and_launch_parameters": true
+  },
+  "stage_C": "separate spin-variation experiment; not part of S1",
+  "energy_bookkeeping_eta_jet": 0.1,
+  "energy_tiers": {
+    "low": {"E_erg": 4.135e+55, "P_erg_s": 1.310302431110097e+41, "Ledd_fraction": 0.00024184245683095182, "Macc_Msun_if_eta_0p1": 231.3742717658155, "Macc_rate_Msun_yr": 2.3137427176581552e-05},
+    "medium": {"E_erg": 4.135e+56, "P_erg_s": 1.3103024311100972e+42, "Ledd_fraction": 0.0024184245683095185, "Macc_Msun_if_eta_0p1": 2313.742717658155, "Macc_rate_Msun_yr": 0.0002313742717658155},
+    "high_stress_test": {"E_erg": 4.135e+57, "P_erg_s": 1.310302431110097e+43, "Ledd_fraction": 0.02418424568309518, "Macc_Msun_if_eta_0p1": 23137.427176581547, "Macc_rate_Msun_yr": 0.002313742717658155}
+  },
+  "observables": ["stellar_kappa_co", "stellar_J", "stellar_sigma_z", "gas_J", "cold_gas_mass", "outflow_mass", "B_over_T", "coupled_energy", "net_linear_momentum", "net_angular_momentum"],
+  "status": "design and resolution gate updated; no new GIZMO simulation executed"
+}

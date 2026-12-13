@@ -1,0 +1,27 @@
+name: Cenci standalone validation
+
+on:
+  push:
+    paths:
+      - "src/**"
+      - "tests/**"
+      - ".github/workflows/cenci-validation.yml"
+  pull_request:
+    paths:
+      - "src/**"
+      - "tests/**"
+      - ".github/workflows/cenci-validation.yml"
+  workflow_dispatch:
+
+jobs:
+  standalone-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run Cenci standalone test suite
+        run: bash tests/run_all_cenci_tests.sh

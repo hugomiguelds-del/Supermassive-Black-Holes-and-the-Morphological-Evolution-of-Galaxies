@@ -3,7 +3,7 @@
 #include <iostream>
 #include <stdexcept>
 using namespace abeg;static int n=0;static void ck(bool x,const char*m){++n;if(!x)throw std::runtime_error(m);}static void near(double a,double b,const char*m){++n;if(std::abs(a-b)>1e-10*std::max(std::abs(b),1.0))throw std::runtime_error(m);}
-int main(){const double M=1e7*MSUN_KG,J=G_SI*M*M/C_SI;SpinState b{M,{0,0,.5*J}};CenciDiscParameters p;p.alpha=.1;p.xi=.7;p.f_edd=.005;p.eta=.1;double md=5e4*MSUN_KG;const double eta=1-isco(.5).specific_energy,ratio=.005/(eta/.1);
+int main(){const double M=1e7*MSUN_KG,J=G_SI*M*M/C_SI;SpinState b{M,{0,0,.5*J}};CenciDiscParameters p;p.alpha=.1;p.xi=.7;p.f_edd=.005;p.eta=.1;double md=5e4*MSUN_KG;const double ratio=.005/(p.eta/.1);
 near(cenci_critical_warp_mass_kg(b,md,p)/MSUN_KG,1e7*std::pow(5.,35./82.)*std::pow(ratio,-17./82.)*std::pow(.5,-25./82.),"critical mass");near(cenci_self_gravity_mass_kg(b,p)/MSUN_KG,2e4*std::pow(10.,34./45.)*std::pow(ratio,4./45.),"self gravity");
 ck(cenci_disc_aligns_with_total(b.J_kg_m2_s,{0,0,md}),"aligned");ck(!cenci_disc_aligns_with_total(b.J_kg_m2_s,{0,0,-.5*J}),"counter");double tw=cenci_regime_warp_propagation_time_seconds(b,p);ck(std::isfinite(tw)&&tw>0,"warp time");
 auto x=cenci_timestep_diagnostics(10,2,100,8);near(x.drain_seconds,5,"drain");near(x.maximum_allowed_seconds,.5,"upper");ck(!x.feasible,"infeasible");auto y=cenci_timestep_diagnostics(100,1,20,.2);ck(y.feasible,"feasible");auto z=cenci_timestep_diagnostics(100,0,20,.2);ck(std::isinf(z.drain_seconds)&&z.feasible,"zero accretion");

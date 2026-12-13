@@ -20,7 +20,7 @@ In `sinks/sink.cc`, `sink_accretion()` runs the following sequence:
 6. `sink_final_operations()`
 7. `sink_end()`
 
-The routine is called by GIZMO's non-standard physics path. This establishes that `sink_final_operations()` is the first obvious serial sink-centric stage after the neighbour/MPI swallowing pass has accumulated its results.
+The routine is called by GIZMO's non-standard physics path. The order matters: `sink_properties_loop()` (including `set_sink_new_mass()`) runs before `sink_feed_loop()` and `sink_swallow_and_kick_loop()`. Therefore, `set_sink_new_mass()` is an early source-estimation point for the smoothed alpha-disc mode, not a post-swallowing integration point. `sink_final_operations()` is the later serial stage where the accumulated swallowing results and radiative mass correction are applied. These are distinct responsibilities and must not be conflated.
 
 ## 2. Confirmed particle storage locations
 
@@ -52,7 +52,7 @@ The public source accumulates `SinkTempInfo[i].accreted_J` in the swallow pass w
 
 The environment pass also exposes local gas angular-momentum diagnostics such as `Jgas_in_Kernel`, but a kernel-wide angular momentum is not automatically the angular momentum of the material actually swallowed or fed to the unresolved disc during this timestep.
 
-For the public `SINK_ALPHADISK_ACCRETION` smoothed-flow path, the closest existing contract is in `set_sink_new_mass()`: the code uses `dm_acc_for_j = mdot_reservoir * dt` and mass-weights `Sink_Specific_AngMom` with `Jgas_in_Kernel / Mgas_in_Kernel`. This provides a concrete resolved-inflow estimate for the alpha-disc source term. A Cenci extension can form the increment `dJ_in = (mdot_reservoir * dt) * (Jgas_in_Kernel / Mgas_in_Kernel)` at this same point, provided the frame, physical/comoving conversion, and the precise meaning of the kernel angular momentum are verified for the target configuration.
+For the public `SINK_ALPHADISK_ACCRETION` smoothed-flow path, the closest existing contract is in `set_sink_new_mass()`, called from `sink_properties_loop()`: the code uses `dm_acc_for_j = mdot_reservoir * dt` and mass-weights `Sink_Specific_AngMom` with `Jgas_in_Kernel / Mgas_in_Kernel`. This provides an early resolved-inflow estimate for the alpha-disc source term. A Cenci extension can form the candidate increment `dJ_in = (mdot_reservoir * dt) * (Jgas_in_Kernel / Mgas_in_Kernel)` at this point, provided the frame, physical/comoving conversion, and precise meaning of the kernel angular momentum are verified for the target configuration. Because this occurs before `sink_feed_loop()` and `sink_swallow_and_kick_loop()`, it must not be described as the final accepted mass/angular-momentum ledger for the timestep.
 
 This is not equivalent to the discrete swallowing accumulator `SinkTempInfo[i].accreted_J`, and the kernel-wide estimate must not be used for a different accretion mode without justification. If the chosen run uses stochastic gas swallowing rather than the smoothed alpha-disc source, add a dedicated thread-safe and MPI-reduced angular-momentum accumulator from the actual swallowed gas elements. In either case, do not silently substitute the pre-existing sink spin proxy for the unresolved disc inflow.
 

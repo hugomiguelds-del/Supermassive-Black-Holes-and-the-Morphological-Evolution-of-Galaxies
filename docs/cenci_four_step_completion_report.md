@@ -39,7 +39,7 @@ Primary reference: Cenci et al. (2021), MNRAS 500, 3719–3727, https://doi.org/
 - Semi-analytic equation checks and step-halving comparison: passed; normalized error decreased from 5.44605e-4 to 2.57954e-4 of initial BH angular momentum.
 - Manifest validation: 13 manifests (12 jet cases plus one shared no-jet control); configuration consistency passed.
 
-These are standalone unit, equation-level, consistency, and numerical-convergence tests. They do not validate GIZMO hydrodynamics, resolution convergence, feedback coupling, or astrophysical predictions.
+The same repository test runner also completed successfully in GitHub Actions on commit `f4030c3bcd3952747ae9f1e339a3250c9895950c` (run: https://github.com/hugomiguelds-del/Supermassive-Black-Holes-and-the-Morphological-Evolution-of-Galaxies/actions/runs/49164802885). These are standalone unit, equation-level, consistency, and numerical-convergence tests. They do not validate GIZMO hydrodynamics, resolution convergence, feedback coupling, or astrophysical predictions.
 
 ## Remaining production gates
 

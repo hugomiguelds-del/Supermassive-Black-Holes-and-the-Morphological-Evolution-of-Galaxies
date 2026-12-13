@@ -1,0 +1,55 @@
+{
+  "project": "ABEG-S1",
+  "purpose": "Controlled numerical experiment of bipolar jet orientation at fixed injected energy",
+  "status": "configuration_generator_and_validation_scaffold; not a compiled GIZMO implementation",
+  "initial_conditions": {
+    "reference": "AGORA isolated Milky-Way-mass disk",
+    "M200_Msun": 1074000000000.0,
+    "R200_kpc": 205.5,
+    "concentration": 10,
+    "stellar_disk_Msun": 34380000000.0,
+    "gas_disk_Msun": 8593000000.0,
+    "stellar_bulge_Msun": 4297000000.0,
+    "disk_scale_length_kpc": 3.432,
+    "stellar_scale_height_kpc": 0.3432,
+    "gas_initial_temperature_K": 10000.0,
+    "initial_condition_resolution": "low-resolution published AGORA IC: 1e5 DM, 1e5 stellar disk, 1e5 gas, 1.25e4 bulge particles",
+    "caveat": "isolated idealized disk; not a full cosmological Milky Way model"
+  },
+  "black_hole": {
+    "physical_mass_Msun": 4300000.0,
+    "spin_a_star": 0.8,
+    "spin_fixed": true,
+    "accretion_mode": "off_or_identical_prescribed_history_for_all_runs",
+    "caveat": "spin value is experimental, not a measured value for Sgr A*"
+  },
+  "jet": {
+    "angles_deg": [0, 30, 60, 90],
+    "angle_definition": "angle between bipolar jet axis and galactic angular-momentum axis; 0 deg is perpendicular to disk; 90 deg lies in disk plane",
+    "duration_Myr": 10.0,
+    "energy_erg": {
+      "low": 4.135e+55,
+      "medium": 4.135e+56,
+      "high_stress_test": 4.135e+57
+    },
+    "energy_definition": "total energy in both lobes combined",
+    "two_sided": true,
+    "fixed_axis_during_S1": true,
+    "same_injection_time_profile_for_all_angles": true,
+    "same_launch_speed_opening_angle_and_mass_loading_within_each_energy_tier": true
+  },
+  "schedule": {
+    "equilibration": "until diagnostics show quasi-steady disk; 800 Myr is a literature-based reference duration, not a hard-coded guarantee",
+    "jet_duration_Myr": 10.0,
+    "post_jet_followup_Myr": 500.0
+  },
+  "primary_observables": ["kappa_co_stars", "B_over_T", "stellar_disk_angular_momentum", "cold_gas_mass_in_disk"],
+  "secondary_observables": ["actual_coupled_energy", "gas_kinematic_perturbation", "star_formation_rate", "disk_warp"],
+  "notes": [
+    "The binding-energy proxy is 0.5*Mgas*Vc^2, not the exact gravitational binding energy.",
+    "At Vc=220 km/s and Mgas=8.593e9 Msun, the proxy is 4.135e57 erg.",
+    "Orientation-only experiment: energy injection is held fixed, but energy coupling to the gas is allowed to differ and must be measured.",
+    "The jet axis is prescribed independently of gas angular momentum in S1.",
+    "A single no-jet control is sufficient for a deterministic first screening; stochastic physics requires matched seed replicates."
+  ]
+}

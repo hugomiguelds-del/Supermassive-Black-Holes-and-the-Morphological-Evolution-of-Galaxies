@@ -4,6 +4,7 @@
 #include <stdexcept>
 #include <string>
 using namespace abeg;
+using namespace abeg::gizmo_bridge;
 static int checks=0;
 static void check(bool ok,const std::string& msg){++checks;if(!ok)throw std::runtime_error("FAIL: "+msg);}
 static void near(double x,double y,double tol,const std::string& msg){++checks;if(std::abs(x-y)>tol)throw std::runtime_error("FAIL: "+msg);}

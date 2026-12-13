@@ -78,9 +78,9 @@ Do not claim snapshot persistence until both HDF5 and any enabled binary snapsho
 
 ## 6. Feedback axis
 
-The public sink feedback routines compute angular weights and collimated directions from the axis passed into the feedback routines. The existing gas-angular-momentum-following direction is not an independently evolved Kerr spin.
+In `sinks/sink_swallow_and_kick.cc`, the wind-spawn routine constructs the collimation basis `jx,jy,jz`. Under `SINK_FOLLOW_ACCRETED_ANGMOM`, the default branch normalizes `P[i].Sink_Specific_AngMom`; the optional `JET_DIRECTION_FROM_KERNEL_AND_SINK` branch instead uses `P[i].Jgas_in_Kernel`. Neither is the evolved Kerr spin.
 
-Once `ABEG_Spin_J` is evolved and validated, the bicone direction can be set from its normalized vector at the feedback call site. The feedback implementation must also account for the zero-spin case, orientation sign symmetry of a bipolar jet, and whether the model's precession is physical or externally prescribed. Do not enable this coupling before the spin state and conservation tests pass.
+Once `ABEG_Spin_J` is evolved and validated, the ABEG feedback branch should initialize `jz` from the normalized `ABEG_Spin_J` vector and construct the orthonormal `jx,jy` basis with the same degeneracy safeguards used by the existing code. Keep the existing direction paths available as controlled comparison modes. The feedback implementation must account for zero spin, the sign symmetry of a bipolar jet, and whether precession is physical or externally prescribed. Do not enable this coupling before spin-state, conservation, and feedback momentum/energy tests pass.
 
 ## 7. Recommended implementation sequence
 
@@ -117,3 +117,5 @@ All references below point to the audited `gizmo-cpp` commit `78b66ffcfad6362f8a
 - [Snapshot block availability and naming](https://github.com/pfhopkins/gizmo-public/blob/78b66ffcfad6362f8aa0798f8a23a6c9ba5dd2ca/file_io/io.cc#L3053-L3095)
 
 The source references are intended to make this audit reproducible and to prevent hook locations from being inferred from compile-time parameter comments alone.
+
+- [Wind-spawn collimation basis and existing direction choices](https://github.com/pfhopkins/gizmo-public/blob/78b66ffcfad6362f8aa0798f8a23a6c9ba5dd2ca/sinks/sink_swallow_and_kick.cc#L929-L957)

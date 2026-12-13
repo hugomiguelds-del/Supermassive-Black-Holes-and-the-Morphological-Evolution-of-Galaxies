@@ -1,0 +1,34 @@
+{
+  "project": "ABEG nuclear zoom and subgrid plan",
+  "status": "design only; no high-resolution ICs generated and no GIZMO run executed",
+  "reference": "AGORA Paper II isolated disk at approximately 500 Myr",
+  "bh": {"mass_Msun": 4300000.0, "spin_initial_a_star": 0.8, "spin_is_fixed_only_in_geometry_test": true},
+  "domains": {"outer_reference": "AGORA galaxy potential and profiles", "matching_radius_kpc": 1.0, "nuclear_reconstruction_radius_pc": 100, "circumnuclear_disc": "resolved as high-resolution gas reservoir"},
+  "resolution_ladder": [
+    {"level": "N1_screening", "gas_star_softening_pc": 0.5, "bh_softening_pc": 0.5},
+    {"level": "N2_main_candidate", "gas_star_softening_pc": 0.16, "bh_softening_pc": 0.2},
+    {"level": "N3_convergence", "gas_star_softening_pc": 0.08, "bh_softening_pc": 0.1}
+  ],
+  "target_particle_masses_Msun": {"gas": [100, 500], "stars": [100, 500]},
+  "subgrid_baseline": {
+    "bh_accretion_disc": "thin unresolved alpha-disc",
+    "bh_spin": "self-consistent vector evolution",
+    "warp_torque": "Bardeen-Petterson prescription",
+    "feedback": "spin-aligned biconical momentum-driven kinetic outflow",
+    "papers": ["Cenci et al. 2021 MNRAS 500 3719 DOI 10.1093/mnras/staa3449", "Sala et al. 2021 MNRAS 500 4788 DOI 10.1093/mnras/staa3552"],
+    "not_full_BZ_GRMHD": true,
+    "source_status": "paper implementation in GIZMO is documented; exact modified source/commit not confirmed publicly; request from authors or reproduce equations and validate",
+    "published_reference_parameters": {
+      "alpha": 0.1, "xi": 0.7, "initial_spin": 0.5, "initial_disc_mass_Msun": 50000,
+      "initial_eddington_ratio": 0.005, "R_circ_over_R_sg": 0.5, "momentum_loading": 1,
+      "cone_half_angle_deg": 45, "spin_coupled_outflow_speed_km_s": 1000,
+      "published_high_res": {"star_particle_mass_Msun": 625, "gas_particle_mass_Msun": 125, "star_softening_pc": 0.08, "gas_min_softening_pc": 0.08, "BH_softening_pc": 1.0}
+    },
+    "parameter_transfer_warning": "Published values are validation references from an idealized CND with a 1e7 Msun BH, not default Milky Way parameters.",
+    "thin_disc_caveat": "The alpha thin-disc model is not valid in all low-accretion regimes; log f_Edd and flag regimes requiring an ADAF or other prescription."
+  },
+  "experiment_sequence": ["nuclear IC equilibrium no BH/no feedback", "BH plus alpha-disc no feedback", "fixed-axis bicone geometry test", "spin-aligned evolving-axis test", "optional BZ magnetic-flux closure after independent validation"],
+  "required_controls": ["no BH", "BH no feedback", "isotropic feedback same energy/momentum budget", "matched stochastic seeds"],
+  "convergence_checks": ["N1 vs N2 vs N3", "central density and sigma", "circular speed", "stellar scale height", "gas angular momentum", "outflow mass and velocity", "energy and angular momentum ledgers"],
+  "prohibited_claims": ["do not call Sala et al. bicone a full relativistic BZ jet", "do not claim event-horizon or GRMHD resolution", "do not claim direct BH gravity is resolved until influence radius convergence is shown", "do not upsample low-resolution snapshot by particle splitting and call it a physical zoom"]
+}

@@ -100,3 +100,20 @@ The upstream source has been inspected and the principal data structures, execut
 No upstream GIZMO files have been modified by this repository commit. No full GIZMO build, MPI run, restart round-trip, snapshot round-trip, or hydrodynamical CND test has been executed.
 
 **Status: source-level hook audit complete; production integration remains blocked on the mass-flow refactor and a dedicated gas angular-momentum accumulator.**
+
+
+## 9. Pinned upstream source references
+
+All references below point to the audited `gizmo-cpp` commit `78b66ffcfad6362f8aa0798f8a23a6c9ba5dd2ca`:
+
+- [Sink orchestration and execution order](https://github.com/pfhopkins/gizmo-public/blob/78b66ffcfad6362f8aa0798f8a23a6c9ba5dd2ca/sinks/sink.cc#L34-L78)
+- [Alpha-disc reservoir use in accretion-rate calculation](https://github.com/pfhopkins/gizmo-public/blob/78b66ffcfad6362f8aa0798f8a23a6c9ba5dd2ca/sinks/sink.cc#L214-L240)
+- [Final sink mass, angular-momentum and radiative-loss updates](https://github.com/pfhopkins/gizmo-public/blob/78b66ffcfad6362f8aa0798f8a23a6c9ba5dd2ca/sinks/sink.cc#L693-L800)
+- [Particle sink-state declarations](https://github.com/pfhopkins/gizmo-public/blob/78b66ffcfad6362f8aa0798f8a23a6c9ba5dd2ca/declarations/particle_data.h#L146-L200)
+- [Sink swallowing and angular-momentum accumulation](https://github.com/pfhopkins/gizmo-public/blob/78b66ffcfad6362f8aa0798f8a23a6c9ba5dd2ca/sinks/sink_swallow_and_kick.cc#L134-L162)
+- [Restart raw particle-structure serialization](https://github.com/pfhopkins/gizmo-public/blob/78b66ffcfad6362f8aa0798f8a23a6c9ba5dd2ca/file_io/restart.cc#L200-L220)
+- [Snapshot sink-field output handlers](https://github.com/pfhopkins/gizmo-public/blob/78b66ffcfad6362f8aa0798f8a23a6c9ba5dd2ca/file_io/io.cc#L1154-L1197)
+- [Snapshot vector field width handling](https://github.com/pfhopkins/gizmo-public/blob/78b66ffcfad6362f8aa0798f8a23a6c9ba5dd2ca/file_io/io.cc#L1828-L1836)
+- [Snapshot block availability and naming](https://github.com/pfhopkins/gizmo-public/blob/78b66ffcfad6362f8aa0798f8a23a6c9ba5dd2ca/file_io/io.cc#L3053-L3095)
+
+The source references are intended to make this audit reproducible and to prevent hook locations from being inferred from compile-time parameter comments alone.

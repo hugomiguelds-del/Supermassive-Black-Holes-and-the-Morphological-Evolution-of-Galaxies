@@ -52,7 +52,9 @@ The public source accumulates `SinkTempInfo[i].accreted_J` in the swallow pass w
 
 The environment pass also exposes local gas angular-momentum diagnostics such as `Jgas_in_Kernel`, but a kernel-wide angular momentum is not automatically the angular momentum of the material actually swallowed or fed to the unresolved disc during this timestep.
 
-Therefore the ABEG coupling must add a dedicated, thread-safe and MPI-reduced accumulator for the angular momentum of the actual mass transferred into the sub-grid disc. It must be computed from the same accepted gas mass elements and their positions/velocities relative to the sink, with the same physical/comoving unit convention as the accretion mass. Do not silently substitute `Sink_Specific_AngMom` or `Jgas_in_Kernel`.
+For the public `SINK_ALPHADISK_ACCRETION` smoothed-flow path, the closest existing contract is in `set_sink_new_mass()`: the code uses `dm_acc_for_j = mdot_reservoir * dt` and mass-weights `Sink_Specific_AngMom` with `Jgas_in_Kernel / Mgas_in_Kernel`. This provides a concrete resolved-inflow estimate for the alpha-disc source term. A Cenci extension can form the increment `dJ_in = (mdot_reservoir * dt) * (Jgas_in_Kernel / Mgas_in_Kernel)` at this same point, provided the frame, physical/comoving conversion, and the precise meaning of the kernel angular momentum are verified for the target configuration.
+
+This is not equivalent to the discrete swallowing accumulator `SinkTempInfo[i].accreted_J`, and the kernel-wide estimate must not be used for a different accretion mode without justification. If the chosen run uses stochastic gas swallowing rather than the smoothed alpha-disc source, add a dedicated thread-safe and MPI-reduced angular-momentum accumulator from the actual swallowed gas elements. In either case, do not silently substitute the pre-existing sink spin proxy for the unresolved disc inflow.
 
 ## 5. Snapshot output and restart persistence
 
@@ -119,3 +121,6 @@ All references below point to the audited `gizmo-cpp` commit `78b66ffcfad6362f8a
 The source references are intended to make this audit reproducible and to prevent hook locations from being inferred from compile-time parameter comments alone.
 
 - [Wind-spawn collimation basis and existing direction choices](https://github.com/pfhopkins/gizmo-public/blob/78b66ffcfad6362f8aa0798f8a23a6c9ba5dd2ca/sinks/sink_swallow_and_kick.cc#L929-L957)
+
+- [Alpha-disc reservoir inflow and angular-momentum weighting](https://github.com/pfhopkins/gizmo-public/blob/78b66ffcfad6362f8aa0798f8a23a6c9ba5dd2ca/sinks/sink.cc#L538-L576)
+- [Serial sink-properties loop and exact call to `set_sink_new_mass`](https://github.com/pfhopkins/gizmo-public/blob/78b66ffcfad6362f8aa0798f8a23a6c9ba5dd2ca/sinks/sink_util.cc#L169-L186)

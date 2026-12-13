@@ -2,17 +2,8 @@
 #include <cmath>
 #include <iostream>
 #include <stdexcept>
-using namespace abeg;
-static Vec3 run(int n,const SpinState& init,const Vec3& disc,double md,const CenciDiscParameters&p,double T){
- SpinState b=init;Vec3 d=disc;double m=md;for(int i=0;i<n;++i)evolve_cenci_step(b,d,m,0,0,0,{0,0,0},{0,0,0},T/n,p);return b.J_kg_m2_s;
-}
-int main(){
- const double M=1e7*MSUN_KG,J=G_SI*M*M/C_SI;SpinState b{M,{0,0,.5*J}};Vec3 d{0,1e5*J,0};
- CenciDiscParameters p;p.alpha=.1;p.xi=.7;p.f_edd=.005;p.eta=.1;
- const auto sc=cenci_scales(b,d,5e4*MSUN_KG,p);const double tw=cenci_regime_warp_propagation_time_seconds(b,p),T=.04*sc.tau_gm_seconds;
- if(!(tw<.002*sc.tau_gm_seconds))throw std::runtime_error("reference steps do not resolve warp propagation");
- auto coarse=run(1,b,d,5e4*MSUN_KG,p,T),medium=run(2,b,d,5e4*MSUN_KG,p,T),ref=run(20,b,d,5e4*MSUN_KG,p,T);
- const double ec=(coarse-ref).norm()/J,em=(medium-ref).norm()/J;
- if(!(em<ec&&std::isfinite(ec)&&std::isfinite(em)))throw std::runtime_error("step-halving convergence failed");
- std::cout<<"PASS: semi-analytic convergence; coarse_error="<<ec<<" medium_error="<<em<<" (in initial J units)\n";
-}
+using namespace abeg;static Vec3 run(int n,const SpinState& init,const Vec3& disc,double md,const CenciDiscParameters&p,double T){SpinState b=init;Vec3 d=disc;double m=md;for(int i=0;i<n;++i)evolve_cenci_step(b,d,m,0,0,0,{0,0,0},{0,0,0},T/n,p);return b.J_kg_m2_s;}
+int main(){const double M=1e7*MSUN_KG,J=G_SI*M*M/C_SI;SpinState b{M,{0,0,.5*J}};Vec3 d{0,1e5*J,0};CenciDiscParameters p;p.alpha=.1;p.xi=.7;p.f_edd=.005;p.eta=.1;const auto sc=cenci_scales(b,d,5e4*MSUN_KG,p);const double tw=cenci_regime_warp_propagation_time_seconds(b,p),m6=10,ratio=p.f_edd/(p.eta/.1),a=.5;
+const double rref=952*std::pow(p.xi,-4./7)*std::pow(m6,4./35)*std::pow(ratio,-6./35)*std::pow(a,4./7),tref=.17*std::pow(p.xi,-5./7)*std::pow(p.alpha/.1,58./35)*std::pow(m6,-2./35)*std::pow(ratio,-32./35)*std::pow(a,5./7)*SECONDS_PER_MYR;
+if(std::abs(sc.warp_radius_rg-rref)>1e-10*rref)throw std::runtime_error("equation 3 mismatch");if(std::abs(sc.tau_gm_seconds-tref)>1e-10*tref)throw std::runtime_error("equation 9 mismatch");if(std::abs(1-isco(.5).specific_energy-.0821)>.01)throw std::runtime_error("equation 4 mismatch");if(!(tw<.002*sc.tau_gm_seconds))throw std::runtime_error("warp not resolved");
+const double T=.04*sc.tau_gm_seconds;auto c=run(1,b,d,5e4*MSUN_KG,p,T),m=run(2,b,d,5e4*MSUN_KG,p,T),r=run(20,b,d,5e4*MSUN_KG,p,T);const double ec=(c-r).norm()/J,em=(m-r).norm()/J;if(!(em<ec&&std::isfinite(ec)&&std::isfinite(em)))throw std::runtime_error("step-halving failed");std::cout<<"PASS: semi-analytic convergence; coarse_error="<<ec<<" medium_error="<<em<<" (in initial J units)\n";}
